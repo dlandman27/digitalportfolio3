@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Switzer, system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+* {
+  scroll-snap-stop: normal;
+}
+
+:root {
+  --_noise-texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><defs><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch' result='t'/><feColorMatrix type='saturate' values='0' in='t' result='g'/><feComponentTransfer in='g' result='a'><feFuncA type='linear' slope='1.2'/></feComponentTransfer></filter></defs><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --_noise-size: 20%;
+  --_gradient-blend-mode: normal;
+  --_gradient-blur: 0px;
+  --_gradient: radial-gradient(at 11.7% 19.5%, #000000 0px, transparent 50%), radial-gradient(at 74.9% 30.9%, #bd0111 0px, transparent 50%), radial-gradient(at 55.9% 62%, #bd4f01 0px, transparent 50%), radial-gradient(at 33.7% 48.1%, #DEE64E 0px, transparent 50%), radial-gradient(at 6.5% 79%, #420A0A 0px, transparent 50%), radial-gradient(at 87.9% 66.3%, #423005 0px, transparent 50%), radial-gradient(at 40.2% 29.2%, #F7F7F7 0px, transparent 50%);
+}
+
+@keyframes gradientMove {
+  0% {
+    --grad-pos-1-x: 11.7%;
+    --grad-pos-1-y: 19.5%;
+    --grad-pos-2-x: 74.9%;
+    --grad-pos-2-y: 30.9%;
+    --grad-pos-3-x: 55.9%;
+    --grad-pos-3-y: 62%;
+    --grad-pos-4-x: 33.7%;
+    --grad-pos-4-y: 48.1%;
+    --grad-pos-5-x: 6.5%;
+    --grad-pos-5-y: 79%;
+    --grad-pos-6-x: 87.9%;
+    --grad-pos-6-y: 66.3%;
+    --grad-pos-7-x: 40.2%;
+    --grad-pos-7-y: 29.2%;
+  }
+  25% {
+    --grad-pos-1-x: 15%;
+    --grad-pos-1-y: 25%;
+    --grad-pos-2-x: 80%;
+    --grad-pos-2-y: 35%;
+    --grad-pos-3-x: 60%;
+    --grad-pos-3-y: 55%;
+    --grad-pos-4-x: 38%;
+    --grad-pos-4-y: 45%;
+    --grad-pos-5-x: 10%;
+    --grad-pos-5-y: 75%;
+    --grad-pos-6-x: 85%;
+    --grad-pos-6-y: 60%;
+    --grad-pos-7-x: 45%;
+    --grad-pos-7-y: 35%;
+  }
+  50% {
+    --grad-pos-1-x: 8%;
+    --grad-pos-1-y: 15%;
+    --grad-pos-2-x: 70%;
+    --grad-pos-2-y: 25%;
+    --grad-pos-3-x: 50%;
+    --grad-pos-3-y: 68%;
+    --grad-pos-4-x: 30%;
+    --grad-pos-4-y: 52%;
+    --grad-pos-5-x: 4%;
+    --grad-pos-5-y: 83%;
+    --grad-pos-6-x: 90%;
+    --grad-pos-6-y: 72%;
+    --grad-pos-7-x: 35%;
+    --grad-pos-7-y: 25%;
+  }
+  75% {
+    --grad-pos-1-x: 18%;
+    --grad-pos-1-y: 22%;
+    --grad-pos-2-x: 79%;
+    --grad-pos-2-y: 38%;
+    --grad-pos-3-x: 58%;
+    --grad-pos-3-y: 58%;
+    --grad-pos-4-x: 36%;
+    --grad-pos-4-y: 44%;
+    --grad-pos-5-x: 9%;
+    --grad-pos-5-y: 77%;
+    --grad-pos-6-x: 86%;
+    --grad-pos-6-y: 63%;
+    --grad-pos-7-x: 42%;
+    --grad-pos-7-y: 32%;
+  }
+  100% {
+    --grad-pos-1-x: 11.7%;
+    --grad-pos-1-y: 19.5%;
+    --grad-pos-2-x: 74.9%;
+    --grad-pos-2-y: 30.9%;
+    --grad-pos-3-x: 55.9%;
+    --grad-pos-3-y: 62%;
+    --grad-pos-4-x: 33.7%;
+    --grad-pos-4-y: 48.1%;
+    --grad-pos-5-x: 6.5%;
+    --grad-pos-5-y: 79%;
+    --grad-pos-6-x: 87.9%;
+    --grad-pos-6-y: 66.3%;
+    --grad-pos-7-x: 40.2%;
+    --grad-pos-7-y: 29.2%;
+  }
+}
+
+.noise {
+  background-image: var(--_noise-texture);
+  background-size: var(--_noise-size);
+  background-position: center;
+  background-repeat: repeat;
+}
+
+.frosted-backdrop {
+  backdrop-filter: blur(var(--_gradient-blur)) contrast(100%) brightness(100%);
+  -webkit-backdrop-filter: blur(var(--_gradient-blur)) contrast(100%) brightness(100%);
+}
+
+@keyframes move-x {
+  0% {
+    transform: translateX(var(--move-x-from));
+  }
+  100% {
+    transform: translateX(var(--move-x-to));
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
